@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found | VPSTier.com"
+  description="This page doesn't exist. Compare VPS hosting for AI agents and self-hosted projects — real reviews, real commission rates."
+>
+  <meta name="robots" content="noindex, follow" />
+
+  <section class="max-w-2xl mx-auto px-4 py-24 text-center">
+    <h1 class="text-6xl font-bold text-orange-500 mb-4">404</h1>
+    <p class="text-xl text-gray-300 mb-8">This page doesn't exist.</p>
+    <p class="text-base text-gray-400 mb-10">
+      The page you were looking for may have moved. Compare VPS providers, or browse the reviews.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a
+        href="/"
+        class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded"
+      >
+        Compare VPS providers
+      </a>
+      <a
+        href="/blog/"
+        class="inline-block bg-transparent hover:bg-white/10 text-white font-semibold px-6 py-3 rounded border border-white/25"
+      >
+        Read the reviews
+      </a>
+    </div>
+  </section>
+</BaseLayout>
