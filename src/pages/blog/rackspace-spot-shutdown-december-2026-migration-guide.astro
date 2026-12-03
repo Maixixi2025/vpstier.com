@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Rackspace Spot Shuts Down Dec 8 After a Breach | VPSTier" description="Rackspace Spot closes Dec 8 after a breach exposed Kubernetes Secrets. What leaked, what to rotate, and where to move before the deadline.">
+  <section class="hero-gradient border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-16">
+      <a href="/blog" class="text-orange-500 hover:text-orange-400 text-sm mb-6 block">← Back to Blog</a>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="badge badge-orange">Postmortem</span>
+        <span class="text-gray-500 text-sm">December 3, 2026</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Rackspace Spot Shuts Down Dec 8 After a Breach</h1>
+      <p class="text-gray-400 text-lg mb-6">Rackspace is killing its auction-priced Kubernetes cloud on December 8 — five days from now — after an intruder spent almost 22 hours inside customer clusters reading Kubernetes Secrets. If you run anything on Spot, your workloads will be terminated and your data will be gone after 5pm CT that day. Here is what leaked, what to rotate first, and where to move before the clock runs out.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Rackspace Spot</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Kubernetes breach</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">VPS migration</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">credential rotation</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">cloud shutdown</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-12 text-gray-300 leading-relaxed">
+    <article class="prose prose-invert max-w-none">
+
+      <h2 id="the-deadline" class="text-2xl font-bold text-white mt-8 mb-4">The Deadline, in Plain English</h2>
+      <p>Rackspace Spot closes on <strong>Tuesday, December 8, 2026, at 5:00pm Central Time (23:00 UTC)</strong>. At that moment any workload still running is terminated, and after that date your data is no longer accessible. That is the headline date — but check your own wind-down notice too, because Rackspace says customers are being notified individually with their own data-retrieval deadline, and the notice may give you less time than the headline suggests.</p>
+      <p>I checked the Spot status page this morning, December 3, and the wind-down notice is still the top item on it: "Service wind-down date: Tuesday, December 8, 2026 at 5pm CT." Five days. That is not a migration window, it is an evacuation window, and the order of operations matters — rotate credentials first, move workloads second, argue about the bill never.</p>
+      <p>If you are reading this and you do not run anything on Spot, the story still matters to you, because it is the clearest example this year of a risk most VPS buyers never price in: your provider can simply stop existing. We have covered provider outages before — the <a href="/blog/aws-us-east-1-outage-2026/" class="text-orange-500 hover:text-orange-400">AWS us-east-1 outage</a> in May, the <a href="/blog/digitalocean-outage-august-2026/" class="text-orange-500 hover:text-orange-400">DigitalOcean outage</a> in August — but an outage ends. A shutdown does not. The playbook below is the one I would run for any provider that announces it is closing, and Spot is the live case study.</p>
+
+      <h2 id="what-the-intruder-got" class="text-2xl font-bold text-white mt-8 mb-4">What the Intruder Actually Got on November 17</h2>
+      <p>On November 17, 2026, between about 00:20 and 22:00 UTC — almost 22 hours — an unauthorized party used leaked credentials to get into parts of Rackspace Spot. That is the timeline Rackspace itself gave customers, and it is worth reading carefully, because the gap between the intrusion and the discovery is the part that decides how much you have to rotate.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>November 16:</strong> the earliest date Rackspace tells customers to review access logs back to.</li>
+        <li><strong>November 17, 00:20–22:00 UTC:</strong> the intrusion window. The intruder posed as legitimate users inside some customer organizations, created pods in their Kubernetes clusters, and listed nodes and volumes.</li>
+        <li><strong>November 18:</strong> Rackspace learned of the intrusion after a customer reported it, and confirmed that customer's organization was affected the same day.</li>
+        <li><strong>November 18–21:</strong> the Spot administration console was disabled while Rackspace secured the platform. Customers could not manage clusters or rotate credentials during that window — which is exactly when they most wanted to.</li>
+        <li><strong>November 20:</strong> Sirish Raghuram, co-founder and chief growth officer of Platform9, which co-developed Spot with Rackspace, posted the root cause publicly (see below).</li>
+        <li><strong>November 21:</strong> service fully restored, after multiple delays.</li>
+        <li><strong>November 24:</strong> Rackspace notified customers it would wind the service down instead of keeping it running.</li>
+        <li><strong>December 8, 5pm CT:</strong> shutdown. Workloads terminated, data inaccessible.</li>
+      </ul>
+      <p>What the intruder could reach is the part that makes this more than an outage story. Kubernetes Secrets hold the passwords, tokens, and API keys your workloads use to talk to databases, cloud services, and third-party systems. Rackspace told customers the intruder "could have read any Secret in an affected user's clusters, and any Spot API token or refresh token that user held." The later wind-down notice adds that the intruder "may have read cluster Secrets and files on storage volumes." In plain terms: assume every credential that ever lived in a Spot cluster Secret is compromised, including database passwords and third-party API keys, and act accordingly. Rackspace says it has revoked the affected tokens and sessions, removed the intruder's pods, and rotated platform keys — but your Secrets are yours to rotate, and nobody else can do that for you.</p>
+      <p>Rackspace also published indicators of compromise. Check your logs for them before you migrate, because a migrated workload with a stolen credential is just a breach with a new address:</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Indicator</th>
+              <th class="py-2 pr-4 text-gray-400">Value</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Suspicious IP address</td>
+              <td class="py-2 pr-4"><code>23.224.79.106</code></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Suspicious IP range</td>
+              <td class="py-2 pr-4"><code>23.224.0.0/15</code></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Suspicious pod / object name prefixes</td>
+              <td class="py-2 pr-4"><code>i1</code>, <code>glm-</code>, <code>probe</code></td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4">Log review window</td>
+              <td class="py-2 pr-4">Back to November 16, 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="why-kill-not-fix" class="text-2xl font-bold text-white mt-8 mb-4">Why Rackspace Killed Spot Instead of Fixing It</h2>
+      <p>Here is the sentence that explains the shutdown. On November 20, in GitHub Discussion #510 on the Spot repository, Sirish Raghuram wrote: "An observability system was breached using a compromised credential. This was obviously a critical error on our part and we are very sorry we let this happen." An observability system — the monitoring layer that is supposed to watch everything — was itself the way in, through a leaked credential. Raghuram added that the incident forced "several intrusive changes to the underlying infrastructure clusters," which is why the outage dragged on for days past its first estimates.</p>
+      <p>That root cause matters because it answers the question every Spot customer asked first: why shut the whole service down instead of patching it? Rackspace has not said, in any public statement I could find. It did not respond to The Register's questions, has not said how many customers were affected, and has not said whether it will offer a migration extension. But the shape of the incident tells its own story. Spot's entire pitch was trust at a discount: a fully managed Kubernetes control plane, run for you, at auction prices — Rackspace advertised savings of up to 90 percent over conventional on-demand instances, and at launch claimed clusters from as little as $0.72 per month. When the system that watches the clusters is the system that got breached, and when the breach may have exposed every Secret in affected clusters, the rebuild is not a patch, it is a new product. And some customers made the economics explicit: after the shutdown was announced, several urged Rackspace to reconsider and offered to pay more to keep Spot alive. Rackspace has not budged.</p>
+      <p>My read, for what it is worth: the shutdown is the honest signal in this story. A provider that would rather lose a product than ship a patched story about it is telling you how bad the rebuild looked from the inside. That does not help you if your workloads are still on Spot — but it does settle the only strategic question that matters this week. There is no "wait and see." Plan as if December 8 is final, because nothing Rackspace has said gives you a reason to plan otherwise.</p>
+
+      <h2 id="what-i-probed" class="text-2xl font-bold text-white mt-8 mb-4">What I Found When I Probed Spot This Morning</h2>
+      <p>I do not trust a shutdown story until I have poked the service myself, so this morning (December 3, about 08:00 UTC) I ran live probes against Spot's public endpoints from this machine. The results are below, exactly as they came back:</p>
+      <pre class="my-6 p-4 bg-black/40 border border-white/10 rounded-lg text-sm overflow-x-auto">spot.rackspace.com            -&gt; 200, 1.24s, 151,575 bytes
+status.spot.rackspace.com     -&gt; 302 -&gt; /status/uptime, 0.54s
+spot.rackspace.com/docs       -&gt; 200, 1.49s
+spot.rackspace.com/login      -&gt; 401, 0.37s</pre>
+      <p>Three things in that output are worth your attention. First, the marketing homepage still answers 200 and still calls itself "Rackspace Spot" — a new visitor landing on it today would have no idea the service dies in five days. The wind-down notice lives on the status page and in customer emails, not on the front door. Second, the docs are back: during the outage, users reported that even the documentation pages were down, and as of this morning <code>spot.rackspace.com/docs</code> answers 200 again. Third, the login endpoint answers 401 to an anonymous probe, which is consistent with a console that is up but gated — not the open door it was during the intrusion window.</p>
+      <p>I also confirmed the status page itself still carries the notice, word for word: "Service wind-down date: Tuesday, December 8, 2026 at 5pm CT." The lesson for any future shutdown, not just this one: never trust the homepage. The status page is where a provider tells the truth, because it is the page its own engineers have to keep accurate.</p>
+
+      <h2 id="rotate-everything" class="text-2xl font-bold text-white mt-8 mb-4">Rotate Everything Before You Migrate</h2>
+      <p>Do this first, before you move a single workload. Migrating with stolen credentials just moves the breach to your new provider. Work through this list in order — it is the same list Rackspace gave customers, written out as commands you can actually run:</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Reissue your Spot API tokens</strong> and replace every refresh token used in automation, CI pipelines, and scripts. Rackspace has already revoked the affected tokens server-side, but anything cached in your tooling is still a live credential until you replace it.</li>
+        <li><strong>Download fresh kubeconfig files.</strong> Treat every old kubeconfig as compromised — it contains cluster credentials, and the wind-down notice says so explicitly.</li>
+        <li><strong>Rotate every credential stored in a Kubernetes Secret:</strong> database passwords, third-party API keys, registry credentials, webhook secrets. This is the long pole in the tent; if a Secret held it, rotate it. There is no shortcut list — run <code>kubectl get secrets --all-namespaces</code> and work through the output line by line.</li>
+        <li><strong>Hunt for the intruder's footprints</strong> before you copy anything out: <code>kubectl get pods --all-namespaces | grep -E '^(i1|glm-|probe)'</code> and review access logs back to November 16 for the IP address <code>23.224.79.106</code> and the range <code>23.224.0.0/15</code>. If you find a suspicious pod, do not migrate it — snapshot the data, kill the pod, and investigate.</li>
+        <li><strong>Check the downstream systems</strong> those credentials could touch: databases, container registries, Git repositories, cloud storage, and any third-party service whose key lived in a Secret. A database password that was readable on November 17 may have been used on November 18, and the abuse would show up in that system's logs, not Spot's.</li>
+        <li><strong>Only then start the migration below.</strong> If you are out of time, rotate first and migrate second — a workload that dies on December 8 is a bad week, but a credential that lives on in an attacker's hands is a bad quarter.</li>
+      </ol>
+
+      <h2 id="the-five-day-move" class="text-2xl font-bold text-white mt-8 mb-4">The 5-Day Move, by Workload Type</h2>
+      <p>Five days is enough if you sort workloads by what actually hurts to move. Do not migrate alphabetically; migrate by pain, hardest first:</p>
+      <p><strong>Day 1 — inventory and export.</strong> List everything: <code>kubectl get all --all-namespaces</code>, plus persistent volume claims and any DBaaS operators Spot was running for you. Export your data off the platform now, while the service is still up — Spot shipped with SSD and SATA storage classes and load balancers, and none of that travels with you. Copy volume data out with <code>rsync</code> or <code>rclone</code> to storage you control, and snapshot anything stateful. This is the step people skip, and it is the step that becomes impossible on December 9.</p>
+      <p><strong>Stateless workloads — the easy half.</strong> If your app keeps no state in the cluster, the move is a redeploy, not a migration. Point your manifests at a managed Kubernetes service — DigitalOcean Kubernetes or Vultr Kubernetes Engine are the closest like-for-like options — or, if your footprint is small, skip managed Kubernetes entirely and run <code>k3s</code> on a plain VPS. A <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd box from $1.99/month</a> will run a single-node k3s cluster for a side project without complaint, and you own the whole stack.</p>
+      <p><strong>Stateful workloads and databases — move the data first.</strong> Database first, application second, DNS last. Stand up the database on the new host, replicate, verify the replica is current, and only then point the app at it. If you were using Spot's DBaaS operators, there is no managed equivalent to carry over — you are standing up Postgres or MySQL yourself, so budget a day for it and test the restore from your export before you cut traffic over.</p>
+      <p><strong>Persistent volumes — the hard part.</strong> There is no in-place transfer between providers. Your options are a data copy (slow but simple) or a rebuild from backup (fast if your backups are real). If you have never test-restored a backup, now is a bad time to discover that — restore one file first, confirm it, then move the rest. Our <a href="/blog/2026-shutdown-cloud-services-vps-migration/" class="text-orange-500 hover:text-orange-400">shutdown migration guide</a> from earlier this year walks through the same pattern for cloud services generally, and the steps hold here.</p>
+      <p><strong>DNS and cutover — last, and lower your TTLs today.</strong> Drop DNS TTLs to 300 seconds now so the final cutover propagates in minutes instead of hours. Keep the old cluster up until the new one has served real traffic for a few hours — then delete, do not just stop, the Spot workloads, so nothing is left running when the termination lands.</p>
+
+      <h2 id="what-it-costs" class="text-2xl font-bold text-white mt-8 mb-4">What the Move Actually Costs</h2>
+      <p>Here is the honest math, with prices I verified on the providers' own pricing pages this morning (December 3). Spot's headline number — clusters from $0.72 a month at launch — was the cheapest managed Kubernetes on the market, and nothing replaces it at that price. The replacement costs more, but the absolute numbers are still small:</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Destination</th>
+              <th class="py-2 pr-4 text-gray-400">Smallest comparable node</th>
+              <th class="py-2 pr-4 text-gray-400">Price, verified Dec 3</th>
+              <th class="py-2 pr-4 text-gray-400">Billing</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Vultr Cloud Compute</td>
+              <td class="py-2 pr-4">1 vCPU / 0.5 GB / 10 GB</td>
+              <td class="py-2 pr-4">$3.50/mo ($2.50 IPv6-only)</td>
+              <td class="py-2 pr-4">Hourly, capped monthly</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Vultr Cloud Compute</td>
+              <td class="py-2 pr-4">1 vCPU / 1 GB / 25 GB</td>
+              <td class="py-2 pr-4">$5.00/mo</td>
+              <td class="py-2 pr-4">Hourly, capped monthly</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">DigitalOcean Droplet</td>
+              <td class="py-2 pr-4">1 vCPU / 512 MiB / 10 GB SSD</td>
+              <td class="py-2 pr-4">$4.00/mo</td>
+              <td class="py-2 pr-4">Per-second from Jan 1, 2026</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">DigitalOcean Droplet</td>
+              <td class="py-2 pr-4">1 vCPU / 1 GiB / 25 GB SSD</td>
+              <td class="py-2 pr-4">$6.00/mo</td>
+              <td class="py-2 pr-4">Per-second from Jan 1, 2026</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Kamatera cloud server</td>
+              <td class="py-2 pr-4">Entry-level server</td>
+              <td class="py-2 pr-4">From $4.00/mo</td>
+              <td class="py-2 pr-4">Hourly or monthly</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4"><a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd KVM VPS</a></td>
+              <td class="py-2 pr-4">Entry KVM VPS</td>
+              <td class="py-2 pr-4">From $1.99/mo</td>
+              <td class="py-2 pr-4">Monthly / annual deals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A small Spot cluster that cost you a few dollars a month will cost roughly $4–6 per node at the new provider — about five to eight times the launch price, and still less than a lunch. The sticker shock is real, but it is not the story. The story is that Spot's price depended on an auction for spare capacity, and spare capacity is only cheap until the auctioneer leaves. If your budget genuinely cannot stretch to $4 a month per node, the <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd $1.99 plan</a> plus k3s is the closest thing to Spot money that still exists — and unlike Spot, it is a plain VPS you control, which is exactly the property that would have saved you this week. Check the current price before you buy: the <a href="/blog/vps-pricing-trap-guide-2026/" class="text-orange-500 hover:text-orange-400">pricing-trap guide</a> we published this year is a useful reminder that renewal prices, not intro prices, are the real cost.</p>
+
+      <h2 id="what-i-would-do" class="text-2xl font-bold text-white mt-8 mb-4">What I Would Do If This Were My Cluster</h2>
+      <p>If this were my cluster, I would not try to reproduce Spot. I would take the forced move as a chance to remove the two dependencies that made this breach hurt: a managed control plane I could not inspect, and Secrets that lived only inside the cluster. My order would be: rotate everything today, export all data tomorrow, stand up the replacement on DigitalOcean or Vultr for anything stateless, and put anything stateful on a plain VPS I control, with the database backed up off-provider every night. I would also keep a second provider as a standby — the lesson of the <a href="/blog/aws-us-east-1-outage-2026/" class="text-orange-500 hover:text-orange-400">AWS outage in May</a> was that a <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">$1.99 standby box</a> is the cheapest insurance in hosting, and this week is the second time this year that lesson has paid for itself.</p>
+      <p>I would also change one habit permanently: no more Secrets that exist only inside a cluster. External-secrets tooling, sealed secrets, or even a password manager export stored off the server — anything beats a Secret whose only copy dies with the provider. The intruder in this story did not need a zero-day. They needed a leaked credential and an observability system that nobody was watching. Your defense is not a better provider; it is making sure no single provider holds all of your secrets at once.</p>
+
+      <h2 id="faq" class="text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+      <div class="space-y-6">
+        <div>
+          <p class="font-semibold text-white">Q1: Will Rackspace extend the December 8 deadline?</p>
+          <p>A: There is no indication it will. Rackspace has not said whether it will offer migration extensions and did not respond to The Register's questions. Some customers have asked it to reconsider and offered to pay more; Rackspace has not budged. Plan as if December 8 at 5pm CT is final.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q2: Was my data stolen?</p>
+          <p>A: Rackspace says it has found no evidence of access to its core systems or to other customers' environments, and the Spot environment is segmented from its core infrastructure. But that is not the same as "your data is safe": the company also says the intruder may have read cluster Secrets and files on storage volumes. Treat every credential as compromised and rotate it — that is Rackspace's own instruction, and it applies to all Spot accounts, not just the ones that got a breach notification.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q3: I never got a breach notification. Do I still need to move?</p>
+          <p>A: Yes. The wind-down applies to every Spot account, and the shutdown terminates all remaining workloads on December 8 whether you were notified about the breach or not. The rotation advice applies to you too: Rackspace instructs all Spot customers to treat API tokens, refresh tokens, kubeconfigs, and Secrets as potentially compromised.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q4: Can I just wait until December 7 and move then?</p>
+          <p>A: You can, but you would be betting your data on nothing going wrong in the last 24 hours — and this incident already showed you what happens when the console goes down at the worst moment. Export your data now, while the service is up. The migration itself can wait a day; the backup cannot.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q5: Is there a like-for-like replacement for Spot's auction pricing?</p>
+          <p>A: No. Spot was, by Rackspace's own description, the world's only open-market auction for cloud servers, and no other provider runs the same model. The closest you get is hourly-billed cloud compute — Vultr from $3.50 a month, DigitalOcean from $4 — or a cheap VPS with k3s if you want the lowest absolute cost. If you decide to switch to a budget VPS, our baseline pick is <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd from $1.99/month</a>; our full review is at <a href="/blog/racknerd-deep-review-2025/" class="text-orange-500 hover:text-orange-400">RackNerd deep review</a>.</p>
+        </div>
+      </div>
+
+      <h2 id="conclusion" class="text-2xl font-bold text-white mt-8 mb-4">Bottom Line: Five Days, Two Jobs</h2>
+      <p>Spot's story is short: launched March 2024 as the world's only auction for cloud servers, breached November 17 through a compromised credential in its own observability system, restored November 21, and shut down December 8. Two jobs remain, and they fit in five days: rotate every credential that ever lived in a Spot Secret, and move your workloads somewhere you control. Do the first today. Do the second before the weekend. And when you pick the next home, remember the question this week forced on every Spot customer: if your provider disappeared on five days' notice, would your data survive? If the answer is no, fix that before you fix anything else.</p>
+      <p class="text-sm text-gray-500 mt-6">Last verified: 2026-12-03 — I re-checked the Spot status page (wind-down notice live, Dec 8 5pm CT), probed spot.rackspace.com (200), /docs (200), /login (401), and re-verified Vultr, DigitalOcean, and Kamatera entry prices on their own pricing pages the same morning.</p>
+
+      <div class="mt-12 p-6 bg-white/5 border border-white/10 rounded-lg">
+        <p class="text-sm text-gray-400">Moving off Spot and want the cheapest place to land? <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400 font-semibold">Get started with RackNerd (from $1.99/mo) →</a></p>
+      </div>
+
+    </article>
+  </section>
+</BaseLayout>
