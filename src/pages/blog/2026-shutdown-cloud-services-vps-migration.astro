@@ -74,7 +74,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <tr><td>Static site (Hugo, Astro, Eleventy)</td><td>1 vCPU / 512MB</td><td><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="noopener">RackNerd</a></td><td>$1.99</td><td>Tiny footprint, NVMe SSD, served via nginx + Cloudflare</td></tr>
           <tr><td>Postgres / Redis / database</td><td>2 vCPU / 4GB NVMe</td><td><a href="https://www.vultr.com/?ref=9148877" target="_blank" rel="noopener">Vultr</a> Frankfurt or Amsterdam</td><td>$12-$24</td><td>NVMe-backed, hourly billing, EU data residency for GDPR</td></tr>
           <tr><td>Async queue / worker (BullMQ, Celery)</td><td>1 vCPU / 2GB</td><td>DigitalOcean</td><td>$6-$12</td><td>Predictable network, mature tutorials for queue patterns</td></tr>
-          <tr><td>Container build (Docker, Buildx)</td><td>4 vCPU / 8GB</td><td>Contabo</td><td>$7.99</td><td>Large storage, EU datacenter, low $/vCPU ratio</td></tr>
+          <tr><td>Container build (Docker, Buildx)</td><td>4 vCPU / 8GB</td><td>Contabo</td><td>$6.93</td><td>Large storage, EU datacenter, low $/vCPU ratio</td></tr>
         </tbody>
       </table>
       <p>For a fully European deployment (replacing a now-defunct EU CI service), the combination of <a href="https://www.vultr.com/?ref=9148877" target="_blank" rel="noopener">Vultr Frankfurt</a> for the database tier and ScalaHosting (with its managed SPanel) for the front-end gives you GDPR-native data residency without managing cPanel yourself. ScalaHosting's managed VPS starts at $3.95/month and includes daily backups, which is a step up from the <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="noopener">RackNerd</a> entry tier on the support side.</p>
@@ -85,7 +85,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <ul>
         <li><strong>Primary</strong>: <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="noopener">RackNerd $3.99/month</a> Value plan (2 vCPU / 1GB / 20GB SSD) in Los Angeles for North America traffic and build cache</li>
         <li><strong>Standby</strong>: <a href="https://www.vultr.com/?ref=9148877" target="_blank" rel="noopener">Vultr $6/month</a> Cloud Compute (1 vCPU / 1GB / 25GB NVMe) in Frankfurt for EU traffic and cache replica</li>
-        <li><strong>EU compliance replica</strong>: Contabo $3.99/month VPS in Dusseldorf for organizations with strict data residency requirements</li>
+        <li><strong>EU compliance replica</strong>: Contabo $6.93/month VPS in Dusseldorf for organizations with strict data residency requirements</li>
       </ul>
       <p>Total: <strong>$13.98/month</strong>, or roughly $168/year. That's more than a single VPS, but less than a single Garnix Pro plan at $240/year. The replication setup is straightforward: a <code>cron</code>-driven <code>rsync</code> of the Cachix store from primary to standby every 15 minutes, plus a DNS health check (e.g., a 5-line bash script polling the build endpoint and updating a Cloudflare DNS record via API on failure). This is the same pattern that production teams pay 10x for on hyperscaler infra.</p>
       <p>For the three-VPS setup (including Contabo for EU compliance), total runs to roughly $14-$15/month. Worth it if your SaaS serves EU customers and you have a hard residency commitment in your ToS.</p>
@@ -116,7 +116,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
       <div>
         <p><strong>Q: What's the cheapest multi-VPS redundancy setup?</strong></p>
-        <p>A: A two-VPS setup is the minimum. The cheapest workable combo is RackNerd $3.99/month (LA) for primary plus Vultr $6/month (Frankfurt) for EU standby, with a 15-minute rsync of the build cache and a DNS health check. Total $9.99/month. Add Contabo $3.99/month in Dusseldorf if you need a third EU region for data residency.</p>
+        <p>A: A two-VPS setup is the minimum. The cheapest workable combo is RackNerd $3.99/month (LA) for primary plus Vultr $6/month (Frankfurt) for EU standby, with a 15-minute rsync of the build cache and a DNS health check. Total $9.99/month. Add Contabo $6.93/month in Dusseldorf if you need a third EU region for data residency.</p>
       </div>
       <div>
         <p><strong>Q: What's the biggest hidden cost of self-hosting?</strong></p>
