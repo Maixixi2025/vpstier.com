@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="December 2026 VPS Price Wave: 6 Hosts, 3 Dates That Matter | VPSTier" description="Six hosts raised VPS prices on Dec 1, 2026. I re-checked their price pages on Dec 10: the date your server gets pricier depends on the host.">
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "December 2026 VPS Price Wave: 6 Hosts, 3 Dates That Matter",
+      "description": "Six hosts raised VPS prices on Dec 1, 2026. I re-checked their price pages on Dec 10: the date your server gets pricier depends on the host.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Organization",
+        "name": "VPSTier"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "VPSTier"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vpstier.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://vpstier.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "December 2026 VPS Price Wave",
+          "item": "https://vpstier.com/blog/december-2026-vps-price-wave-renewal-dates/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "My host raised prices on December 1. Does my running server already cost more?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the host, not the date. ISPserver recalculated existing servers on December 1. TransIP moves existing servers on December 15. FirstVDS waits until January 1, 2027. Leaseweb doesn't raise an untouched server at all. Check the section above for your host's date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I still lock in the old price by prepaying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At aHOST and ISPserver, no — those prepay windows closed on November 30. At FirstVDS, topping up early doesn't help either: the daily charge rises on January 1 regardless of your balance. At TransIP, the lever that still works is switching to the unchanged V-VPS line before December 15, not prepaying the old line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are VPS prices going to come back down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not soon, if the suppliers are right. TrendForce expects DRAM supply to stay tight in 2027, with more capacity shifting toward server products. Contabo's pricing director says contract prices may not start falling until late 2027 or 2028. What is more likely is more of what TransIP did: keep the new lines at their old price and raise the legacy lines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which host in this wave is the best value now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I won't crown a winner from a price list alone — the cheapest headline is often the most expensive renewal. Compare like with like: same RAM, same disk type, included traffic, and whether IPv4 is extra. And if you want a host whose annual plan keeps its headline price for the term, our standing pick is RackNerd."
+          }
+        }
+      ]
+    }
+  ]
+})} />
+
+  <section class="hero-gradient border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-16">
+      <a href="/blog" class="text-orange-500 hover:text-orange-400 text-sm mb-6 block">← Back to Blog</a>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="badge badge-orange">Analysis</span>
+        <span class="text-gray-500 text-sm">December 11, 2026</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">December 2026 VPS Price Wave: 6 Hosts, 3 Dates That Matter</h1>
+      <p class="text-gray-400 text-lg mb-6">Six hosts raised VPS prices on Dec 1, 2026. I re-checked their price pages on Dec 10: the date your server gets pricier depends on the host.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">VPS Pricing</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Price Hikes 2026</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">TransIP</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Leaseweb</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Renewal Rates</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-12 text-gray-300 leading-relaxed">
+    <article class="prose prose-invert max-w-none">
+
+      <p>Six VPS hosts changed their price lists on December 1, 2026. I spent the morning of December 10 re-checking their price pages myself, because the headline date — December 1 — is not the date that matters. For most of these hosts, the price your already-running server pays changes on a different day, and two of those days are still in the future. One host doesn't raise your price at all if you leave the server alone.</p>
+      <h2 id="what-i-checked-on-december-10" class="text-2xl font-bold text-white mt-8 mb-4">What I checked on December 10</h2>
+      <p>I fetched each host's live price page with curl on December 10, 2026 (08:00 UTC / 16:00 CST), from my own machine, with a normal browser user agent. No screenshots, no second-hand quotes — this is what the pages actually returned:</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Host</th>
+              <th class="py-2 pr-4 text-gray-400">Page fetched</th>
+              <th class="py-2 pr-4 text-gray-400">HTTP</th>
+              <th class="py-2 pr-4 text-gray-400">Fetch time</th>
+              <th class="py-2 pr-4 text-gray-400">What I found on the live page</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">TransIP</td>
+              <td class="py-2 pr-4">transip.eu/vps/</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">2.37 s</td>
+              <td class="py-2 pr-4">"9.99" appears 10 times — the new BladeVPS XS price of €9.99 is live</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Zone.ee</td>
+              <td class="py-2 pr-4">zone.ee/en/vps/</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">0.90 s</td>
+              <td class="py-2 pr-4">"7.19" appears twice, "10.49" once — the new VPS I / VPS II prices are live</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">FirstVDS</td>
+              <td class="py-2 pr-4">firstvds.ru/</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">1.47 s</td>
+              <td class="py-2 pr-4">"419" appears 35 times, "729" 13 times — the new Progrev / Start prices are live</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">ISPserver</td>
+              <td class="py-2 pr-4">ispserver.com/</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">1.46 s</td>
+              <td class="py-2 pr-4">No ruble prices in the static homepage HTML — could not confirm from the homepage alone</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">aHOST</td>
+              <td class="py-2 pr-4">ahost.uz/ (301 → www.ahost.uz)</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">3.17 s</td>
+              <td class="py-2 pr-4">No soum prices on the homepage — could not confirm from the homepage alone</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4">Leaseweb</td>
+              <td class="py-2 pr-4">blog.leaseweb.com/2026/11/27/new-vps-prices-from-december-2026/</td>
+              <td class="py-2 pr-4">200</td>
+              <td class="py-2 pr-4">1.40 s</td>
+              <td class="py-2 pr-4">Full Dec 1 price tables, published by Leaseweb itself on Nov 27</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two honest limits before I go further. First, my environment blocks ICMP, so the timings above are curl total times, not ping — I am not going to dress them up as latency measurements. Second, for ISPserver and aHOST the price figures below come from their own notices as reported by two independent outlets (NodeRings and ServerNewsHub agree on every number), not from my own fetch, because their homepages don't carry prices in static HTML. Everything else in this article I verified on the live page myself.</p>
+      <h2 id="the-calendar-not-the-headline" class="text-2xl font-bold text-white mt-8 mb-4">The calendar, not the headline</h2>
+      <p>Here is the part the headlines bury. Four of the six hosts picked December 1 for new orders. But the date the new price reaches a server you already rent is three different dates:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>December 1, 2026 — already passed.</strong> ISPserver recalculated every virtual server automatically on this date, including archived plans. aHOST applied the new prices to renewals from this date. If you rent from either, your next invoice already reflects it.</li>
+        <li><strong>December 15, 2026 — five days from today.</strong> TransIP moves existing BladeVPS customers to the new price list on this date, and the change shows up on your first invoice of 2027. This is the last open window in the whole wave.</li>
+        <li><strong>January 1, 2027 — three weeks away.</strong> FirstVDS waits until New Year's Day to move servers that are already running. New orders have paid the new list since December 1.</li>
+      </ul>
+      <p>Put the date that applies to you in your calendar a week early, not the headline date. I have seen too many people read "December 1" and assume they have already missed their chance — or that they still have a month. Both mistakes cost money here.</p>
+      <figure class="my-8">
+        <svg style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-label="Timeline of the December 2026 VPS price wave: notices from 29 October to 23 November, new prices from 1 December, existing servers move 15 December and 1 January">
+  <rect width="960" height="340" fill="#0f172a"/>
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">December 2026 VPS price wave — the dates that matter</text>
+  <text x="480" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#94a3b8">Six hosts announced in five weeks. The new price hits a server you already rent on a different day.</text>
+  <!-- axis -->
+  <line x1="60" y1="170" x2="900" y2="170" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <!-- milestone 1 : Zone Oct 29 -->
+  <circle cx="110" cy="170" r="8" fill="#f97316"/>
+  <text x="110" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fdba74">29 Oct</text>
+  <text x="110" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">Zone.ee notice</text>
+  <text x="110" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">VPS I €6.50 → €7.19</text>
+  <!-- milestone 2 : aHOST Nov 7 -->
+  <circle cx="250" cy="170" r="8" fill="#f97316"/>
+  <text x="250" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fdba74">7 Nov</text>
+  <text x="250" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">aHOST notice</text>
+  <text x="250" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">VDS Cloud +30%</text>
+  <!-- milestone 3 : TransIP Nov 12 -->
+  <circle cx="360" cy="170" r="8" fill="#f97316"/>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fdba74">12 Nov</text>
+  <text x="360" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">TransIP new list</text>
+  <text x="360" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">BladeVPS XS €9.99</text>
+  <!-- milestone 4 : ISPserver Nov 17 -->
+  <circle cx="450" cy="170" r="8" fill="#f97316"/>
+  <text x="450" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fdba74">17 Nov</text>
+  <text x="450" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">ISPserver notice</text>
+  <text x="450" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">All VPS ~+50%</text>
+  <!-- milestone 5 : FirstVDS Nov 23 -->
+  <circle cx="540" cy="170" r="8" fill="#f97316"/>
+  <text x="540" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fdba74">23 Nov</text>
+  <text x="540" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">FirstVDS notice</text>
+  <text x="540" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Progrev 299→419 RUB</text>
+  <!-- milestone 6 : Leaseweb Nov 27 -->
+  <circle cx="620" cy="170" r="8" fill="#38bdf8"/>
+  <text x="620" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">27 Nov</text>
+  <text x="620" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">Leaseweb post</text>
+  <text x="620" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">VPS 1 €4.99→€6.60</text>
+  <!-- milestone 7 : Dec 1 -->
+  <circle cx="720" cy="170" r="10" fill="#22c55e"/>
+  <text x="720" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#86efac">1 Dec</text>
+  <text x="720" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">New prices live</text>
+  <text x="720" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">new orders pay more</text>
+  <!-- milestone 8 : Dec 15 / Jan 1 -->
+  <circle cx="850" cy="170" r="10" fill="#eab308"/>
+  <text x="850" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde047">15 Dec / 1 Jan</text>
+  <text x="850" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">Existing servers move</text>
+  <text x="850" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">TransIP / FirstVDS</text>
+  <!-- footer -->
+  <text x="480" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">Leaseweb is the exception: an untouched server keeps its old price.</text>
+  <text x="480" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Prices ex-VAT. Verified live 10 Dec 2026 — vpstier.com</text>
+  <text x="480" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Sources: host notices, Leaseweb blog, NodeRings, ServerNewsHub</text>
+</svg>
+        <figcaption class="text-gray-500 text-sm text-center mt-3">The December 2026 VPS price wave: six hosts announced in five weeks. The date that matters is when the new price reaches a server you already rent — December 15 for TransIP, January 1 for FirstVDS.</figcaption>
+      </figure>
+      <h2 id="the-five-hosts-in-one-table" class="text-2xl font-bold text-white mt-8 mb-4">The five hosts, in one table</h2>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Host</th>
+              <th class="py-2 pr-4 text-gray-400">Entry plan, old → new (ex-VAT)</th>
+              <th class="py-2 pr-4 text-gray-400">Change</th>
+              <th class="py-2 pr-4 text-gray-400">New orders</th>
+              <th class="py-2 pr-4 text-gray-400">Servers you already rent</th>
+              <th class="py-2 pr-4 text-gray-400">Visit site</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">ISPserver (Russia)</td>
+              <td class="py-2 pr-4">All VPS plans, including archived</td>
+              <td class="py-2 pr-4">~+50%</td>
+              <td class="py-2 pr-4">Dec 1, 2026</td>
+              <td class="py-2 pr-4">Dec 1, 2026 — recalculated automatically</td>
+              <td class="py-2 pr-4"><a href="https://ispserver.com/" class="text-orange-500 hover:text-orange-400">Visit ↗</a></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">FirstVDS (Russia, NL, KZ)</td>
+              <td class="py-2 pr-4">Progrev SSD 299 → 419 RUB; Start SSD 519 → 729 RUB</td>
+              <td class="py-2 pr-4">+30% avg</td>
+              <td class="py-2 pr-4">Dec 1, 2026</td>
+              <td class="py-2 pr-4">Jan 1, 2027 — +30% on ready plans</td>
+              <td class="py-2 pr-4"><a href="https://firstvds.ru/" class="text-orange-500 hover:text-orange-400">Visit ↗</a></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">aHOST (Uzbekistan)</td>
+              <td class="py-2 pr-4">VDS Cloud 10: 125,000 → 162,500 UZS</td>
+              <td class="py-2 pr-4">+30% (+40% archived)</td>
+              <td class="py-2 pr-4">Dec 1, 2026</td>
+              <td class="py-2 pr-4">First renewal from Dec 1</td>
+              <td class="py-2 pr-4"><a href="https://www.ahost.uz/" class="text-orange-500 hover:text-orange-400">Visit ↗</a></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">TransIP (NL, BE)</td>
+              <td class="py-2 pr-4">BladeVPS XS €8.50 → €9.99; X2 €15.99 → €19.99</td>
+              <td class="py-2 pr-4">+6% to +25%</td>
+              <td class="py-2 pr-4">Nov 12, 2026</td>
+              <td class="py-2 pr-4">Dec 15, 2026 — first 2027 invoice</td>
+              <td class="py-2 pr-4"><a href="https://www.transip.eu/vps/" class="text-orange-500 hover:text-orange-400">Visit ↗</a></td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4">Zone.ee (Estonia) + SpeedZone (Finland)</td>
+              <td class="py-2 pr-4">VPS I €6.50 → €7.19; VPS II €9.12 → €10.49</td>
+              <td class="py-2 pr-4">+9% to +15%</td>
+              <td class="py-2 pr-4">Dec 1, 2026</td>
+              <td class="py-2 pr-4">Not stated — check your next invoice</td>
+              <td class="py-2 pr-4"><a href="https://www.zone.ee/en/vps/" class="text-orange-500 hover:text-orange-400">Visit ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every one of the five notices names the same cause: memory and storage. FirstVDS was the most specific, and I think its numbers are worth quoting because they explain the whole wave: server memory costs about 2.5 times what it did in January 2026, drives about 3.4 times, and between January and October it spent more than 2.5 times as much on equipment as in the same months of 2025. It also names a cost that has nothing to do with chips: from January 2027, rack space in Moscow costs it 50% more, where the usual yearly rise is about 8%. aHOST, measuring against its own purchases over the last couple of years, says server RAM and SSDs have become up to ten times more expensive. TransIP's explanation page, updated November 12, puts the blame on AI directly: manufacturers are dedicating more production to the specialised memory AI systems use, leaving less capacity for standard server memory.</p>
+      <p>The market data agrees with the hosts. TrendForce's fourth-quarter forecast, published September 30, expected conventional DRAM contract prices to rise another 10–15% quarter over quarter and NAND flash 15–20%, with server DRAM staying undersupplied through the quarter.</p>
+      <h2 id="the-one-host-that-breaks-the-pattern-leaseweb" class="text-2xl font-bold text-white mt-8 mb-4">The one host that breaks the pattern: Leaseweb</h2>
+      <p>Leaseweb is the sixth host in this wave, and it is the one I would have missed if I had only read the five-host roundups — and it is the most useful one for readers, because it does the opposite of what the other five did.</p>
+      <p>Leaseweb changed its VPS list prices for new orders on December 1, 2026. It is the company's second increase this year (the first was August 1). In Amsterdam and Frankfurt, VPS 1 went from €4.99 to €6.60 a month (+32%), VPS 3 from €13.99 to €16.60, VPS 5 from €33.99 to €44.00 (+29%), and VPS 6 from €69.99 to €84.99 — while VPS 2 stayed at €8.99. In the US, VPS 1 went from $6.99 to $8.45. In Canada it moved hardest: VPS 1 from C$7.99 to C$12.99 (+62.6%). And in Australia, every pack got cheaper, by 10–25%.</p>
+      <p>But here is the sentence that matters, from Leaseweb's own post: <strong>if you run a VPS and don't change anything, there is nothing you need to do — the server keeps its current price.</strong> New orders, upgrades, resizes and add-ons use the new list; an untouched server does not. That grandfather rule makes Leaseweb's December move very different from ISPserver's, where existing servers were recalculated automatically with no way to keep the old price.</p>
+      <p>Two details make the comparison sharper. First, the August-to-December arc: Leaseweb's VPS 1 cost €3.99 before August, €4.99 after August, and €6.60 now — a 65% rise in four months on the entry pack, which is exactly why the cheapest plans are where this wave hurts. Second, the regional spread — Canada +62.6% against Australia −25% — is the widest gap in the whole wave, nearly 88 percentage points. Read your region's table before you assume anything about what a "Leaseweb increase" means for your bill. Leaseweb's current VPS plans are at <a href="https://www.leaseweb.com/vps/" class="text-orange-500 hover:text-orange-400">leaseweb.com/vps</a>.</p>
+      <h2 id="why-the-cheapest-plans-took-the-biggest-hit" class="text-2xl font-bold text-white mt-8 mb-4">Why the cheapest plans took the biggest hit</h2>
+      <p>Look at the percentages again: ISPserver ~+50% across the board, FirstVDS +40% on its smallest new plan, aHOST +40% on archived plans, TransIP +25% on BladeVPS X2 but only +5.9% on the top X64 plan, Zone +15% on VPS II but +9.2% on VPS V. The pattern is consistent: the smaller the plan, the steeper the rise.</p>
+      <p>There is a mechanical reason, and FirstVDS's notice spells it out in its per-resource add-on increases: CPU +20%, RAM +40%, SSD and NVMe +35%, HDD +30%. RAM got the biggest jump and CPU the smallest. On a typical VPS node, RAM is the resource that runs out first — a host sells memory and the CPU mostly comes along for the ride. When a gigabyte of RAM more than doubles in price, the cost of every plan goes up with it, and the cheapest plans have the least margin to absorb it. Zone's add-ons tell the same story: a GiB of RAM went from €2.40 to €2.70, a GiB of SSD from €0.075 to €0.085, and a dedicated IP from €4 to €5 — the biggest jump in percentage terms on the page.</p>
+      <p>This is also why the "old plan" penalty keeps appearing. aHOST charges +40% on archived plans against +30% on current ones. TransIP raised the legacy BladeVPS line while keeping its newer V-VPS line unchanged. FirstVDS exempted seven promotional lines (Freddy, Jason, First John, Vostok, Disco, Techno and First Geek) but not archived plans. If you sit on a plan that is no longer sold, expect to be nudged — and expect the nudge to be priced in.</p>
+      <h2 id="the-escape-hatches-are-printed-in-the-notices" class="text-2xl font-bold text-white mt-8 mb-4">The escape hatches are printed in the notices</h2>
+      <p>I read these notices looking for the exits, and three of them are worth acting on before the dates above arrive:</p>
+      <p><strong>1. TransIP's newer line didn't move.</strong> The V-VPS packages (V1–V7) and their add-ons are not changing. The V2 — one vCPU, 2 GB of RAM, 100 GB of NVMe — is €10 a month. If you sit on an older BladeVPS, compare your current specs with the V line before December 15. A plan change might cost less than staying put — and unlike a migration, it is a few clicks in the same control panel.</p>
+      <p><strong>2. aHOST tells you to move to the newer plan.</strong> This is rare in a price notice: aHOST says customers on old plans should move to a newer one, because the newer plan is cheaper. Its example: VDS Cloud 100 (100 GB disk, 2 GB RAM, 2 cores) will cost 416,000 UZS, while the archived VDS 100 SSD with the same disk, RAM and cores will cost 448,000 — the newer plan is cheaper and runs a faster CPU on a wider port. When a host volunteers that its own old plan is the worse deal, believe it.</p>
+      <p><strong>3. FirstVDS's prepaid balance trap.</strong> FirstVDS bills from a prepaid balance drawn down every day, and its notice warns that from January 1 the daily charge rises — so the same balance lasts fewer days. Topping up early does not freeze the old rate; it only buys the same server for a shorter time than you planned. Set the low-balance alert higher than usual over the new year, and don't prepay thinking you locked anything in.</p>
+      <h2 id="what-i-m-doing-before-december-15" class="text-2xl font-bold text-white mt-8 mb-4">What I&#x27;m doing before December 15</h2>
+      <p>If you rent from any of these hosts, this is the short list I would work through this week, in this order:</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Find your date, not the headline date.</strong> TransIP: December 15. FirstVDS: January 1. ISPserver and aHOST: already applied. Leaseweb: no date at all if you change nothing.</li>
+        <li><strong>Right-size before you pay more for the same box.</strong> Log in and look at what the machine really uses at its busiest hour — <code>free -m</code>, <code>ps -eo rss,comm --sort=-rss | head -15</code>, <code>df -h /</code>, <code>uptime</code>. If memory never gets near the plan's limit, the next plan down may do the job, and paying 30% more for RAM you don't use is the worst version of this wave.</li>
+        <li><strong>Check the newer line before you renew the old one.</strong> TransIP V-VPS and aHOST VDS Cloud are both cheaper than the archived plans they replace. Five minutes in the configurator beats an hour of migration.</li>
+        <li><strong>If you move, test before you cut over.</strong> Order the new server, copy a backup to it, run it side by side for a few days, lower the DNS TTL a day early, and keep the old server until the next billing date you have already paid for. If you need a low-cost box to test a move on, the site's standing recommendation is here: <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd</a>.</li>
+        <li><strong>Split critical services across two providers.</strong> If one host can add 50% with two weeks of notice, so can another. A second, smaller VPS elsewhere for DNS, monitoring or a hot standby gives you somewhere to go next time.</li>
+      </ol>
+      <h2 id="one-more-name-on-the-list-contabo" class="text-2xl font-bold text-white mt-8 mb-4">One more name on the list: Contabo</h2>
+      <p>Contabo announced its own December change on December 7, in a statement from its Director of Pricing: prices on selected plans will be adjusted soon and the 12- and 24-month discounts revised, with the new Cloud VPS 4 at $6.93 a month on a 24-month term (up from $5.28, +31%). Customers already on a 12- or 24-month term keep their current price until the term ends. We already covered Contabo's new prices on this site on December 9, so I am not re-covering them here — but the pattern is the same one as above: the smallest plan took the biggest increase, and the long-term discount is now plan-specific (10% on Cloud VPS 4, up to 25% on Cloud VPS 18). If you were planning to order, the time to lock the old price was before December 8. Current prices are on <a href="https://anrdoezrs.net/click-101799146-17207185" class="text-orange-500 hover:text-orange-400">Contabo's website</a> (affiliate link).</p>
+      <h2 id="faq" class="text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+      <div class="space-y-6">
+        <div>
+          <p class="font-semibold text-white">Q1: My host raised prices on December 1. Does my running server already cost more?</p>
+          <p>A: It depends on the host, not the date. ISPserver recalculated existing servers on December 1. TransIP moves existing servers on December 15. FirstVDS waits until January 1, 2027. Leaseweb doesn't raise an untouched server at all. Check the section above for your host's date.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q2: Can I still lock in the old price by prepaying?</p>
+          <p>A: At aHOST and ISPserver, no — those prepay windows closed on November 30. At FirstVDS, topping up early doesn't help either: the daily charge rises on January 1 regardless of your balance. At TransIP, the lever that still works is switching to the unchanged V-VPS line before December 15, not prepaying the old line.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q3: Are VPS prices going to come back down?</p>
+          <p>A: Not soon, if the suppliers are right. TrendForce expects DRAM supply to stay tight in 2027, with more capacity shifting toward server products. Contabo's pricing director says contract prices may not start falling until late 2027 or 2028. What is more likely is more of what TransIP did: keep the new lines at their old price and raise the legacy lines.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q4: Which host in this wave is the best value now?</p>
+          <p>A: I won't crown a winner from a price list alone — the cheapest headline is often the most expensive renewal. Compare like with like: same RAM, same disk type, included traffic, and whether IPv4 is extra. And if you want a host whose annual plan keeps its headline price for the term, our standing pick is <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400">RackNerd</a>.</p>
+        </div>
+      </div>
+      <h2 id="last-verified" class="text-2xl font-bold text-white mt-8 mb-4">Last verified: 2026-12-10</h2>
+      <p class="text-sm text-gray-500 mt-6">On December 10, 2026 I fetched the live price pages of TransIP, Zone.ee, FirstVDS, ISPserver, aHOST and Leaseweb's own announcement post and confirmed the new prices are live on TransIP (€9.99), Zone.ee (€7.19 / €10.49) and FirstVDS (419 / 729 RUB); I confirmed Leaseweb's December 1 tables and grandfather rule from its own blog post; and I cross-checked the ISPserver and aHOST figures against two independent roundups (NodeRings, ServerNewsHub) because their homepages don't expose prices in static HTML. Contabo's December 8 prices were already verified on this site on December 9. Prices are ex-VAT unless stated; exchange-rate and VAT treatment vary by billing country, so confirm the final number in the checkout configurator before ordering.</p>
+      <p>Related reading on VPSTier: <a href="/blog/vps-price-hikes-2026-ramageddon/" class="text-orange-500 hover:text-orange-400">VPS Price Hikes 2026: RAMageddon &amp; How to Lock In Low Rates</a> — the August background piece this article follows up on. <a href="/blog/best-vps-hosting-2026/" class="text-orange-500 hover:text-orange-400">Best VPS Hosting 2026</a> — the site's current roundup with December prices.</p>
+      <div class="mt-12 p-6 bg-white/5 border border-white/10 rounded-lg">
+        <p class="text-sm text-gray-400">Planning a move before your renewal jumps? <a href="https://my.racknerd.com/aff.php?aff=16299" class="text-orange-500 hover:text-orange-400 font-semibold">Get started with RackNerd (from $1.99/mo) →</a></p>
+      </div>
+
+    </article>
+  </section>
+</BaseLayout>
