@@ -13,7 +13,7 @@ vpstier.com 是一个专注于 AI Agent 和开发者场景的 VPS 主机联盟�
 - 价格追踪与优惠码
 
 ## Providers Covered
-RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, ScalaHosting, Bluehost, ChemiCloud, DreamHost, GreenGeeks, SiteGround, HostPapa
+RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, ScalaHosting, Bluehost, ChemiCloud, DreamHost, GreenGeeks, SiteGround, HostPapa, OuiHeberg
 
 ## Use Cases
 - Self-hosted LLM (Llama, Mistral, Qwen) deployment
