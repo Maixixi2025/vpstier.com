@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="How Much RAM Does an AI Agent VPS Need in 2026?" description="Chat agents fit in 2 GB, coding agents need 4 GB, browser agents 8 GB. We size each workload and price the cheapest plan that actually fits.">
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How Much RAM Does an AI Agent VPS Need in 2026?",
+      "description": "Chat agents fit in 2 GB, coding agents need 4 GB, browser agents 8 GB. We size each workload and price the cheapest plan that actually fits.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": { "@type": "Organization", "name": "VPSTier" },
+      "publisher": { "@type": "Organization", "name": "VPSTier" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vpstier.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vpstier.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "How Much RAM Does an AI Agent VPS Need in 2026?", "item": "https://vpstier.com/blog/ai-agent-vps-ram-sizing-2026/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I run an AI agent on a 1 GB VPS?", "acceptedAnswer": { "@type": "Answer", "text": "Only a light API-driven bot with swap enabled. Documented minimums start at 1 GB, but recommended figures start at 2 GB, and the operating system plus Docker eat a large share of 1 GB before your agent does any work." } },
+        { "@type": "Question", "name": "Do I need a GPU VPS for an AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "No, if the model is called through an API. A GPU only matters for local inference, which is a different sizing problem entirely." } },
+        { "@type": "Question", "name": "How much RAM does a browser agent need?", "acceptedAnswer": { "@type": "Answer", "text": "Treat 8 GB as the floor for one headless Chromium instance alongside the agent. Vendor baselines go to 16 GB when several browsers run concurrently in production." } },
+        { "@type": "Question", "name": "Is yearly billing worth it for an agent VPS?", "acceptedAnswer": { "@type": "Answer", "text": "Yes once the workload is proven: a 4 GB yearly special at $59.99 a year undercuts a $20 a month hourly cloud plan by about $180 over twelve months. Trial monthly first, then lock the year." } },
+        { "@type": "Question", "name": "What if my agent outgrows the plan?", "acceptedAnswer": { "@type": "Answer", "text": "Snapshot, resize or migrate to the next tier, and update DNS if the IP changes. Past 8 GB, a second small VPS for the browser or vector database often beats one large plan." } }
+      ]
+    }
+  ]
+})} />
+
+  <section class="hero-gradient border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-16">
+      <a href="/blog" class="text-orange-500 hover:text-orange-400 text-sm mb-6 block">← Back to Blog</a>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="badge badge-orange">Guide</span>
+        <span class="badge badge-blue">AI Agent</span>
+        <span class="text-gray-500 text-sm">December 14, 2026</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">How Much RAM Does an AI Agent VPS Need in 2026?</h1>
+      <p class="text-gray-400 text-lg mb-6">I keep seeing the same sizing mistake: people buy an 8 GB plan for a Telegram bot, or try to run a coding agent on 1 GB and blame the model when it OOM-kills. The honest answer depends on one thing — what else runs next to the agent. Here is the tier for each workload, what the official docs actually say, and what the right-sized plan costs over twelve months.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">AI agent VPS</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">RAM sizing</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">self-hosted agent</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">browser agent</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-12 text-gray-300 leading-relaxed">
+    <article class="prose prose-invert max-w-none">
+
+      <h2 id="short-answer" class="text-2xl font-bold text-white mt-8 mb-4">The Short Answer: 2 GB, 4 GB, or 8 GB</h2>
+      <p>One assumption first, because it changes everything: the model runs at an API provider. Your VPS runs the agent loop, the tools, and maybe a browser — not the weights. If you want local inference instead, that is a different article: <a href="/blog/cheap-vps-local-llm-inference-2026/" class="text-orange-500 hover:text-orange-400">cheap VPS for local LLM inference</a>. For API-driven agents, I size it like this:</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Workload</th>
+              <th class="py-2 pr-4 text-gray-400">RAM tier</th>
+              <th class="py-2 pr-4 text-gray-400">Example plan</th>
+              <th class="py-2 pr-4 text-gray-400">Price</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Chat / Telegram agent, n8n automations</td>
+              <td class="py-2 pr-4"><strong>2 GB</strong></td>
+              <td class="py-2 pr-4"><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 2 GB KVM special</a> (affiliate link)</td>
+              <td class="py-2 pr-4">$35.99/yr</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Coding agent (Claude Code / Codex style)</td>
+              <td class="py-2 pr-4"><strong>4 GB</strong></td>
+              <td class="py-2 pr-4"><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 4 GB KVM special</a> (affiliate link)</td>
+              <td class="py-2 pr-4">$59.99/yr</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Agent with a real browser (Playwright)</td>
+              <td class="py-2 pr-4"><strong>8 GB</strong></td>
+              <td class="py-2 pr-4"><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 8 GB KVM special</a> (affiliate link)</td>
+              <td class="py-2 pr-4">$119.99/yr</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Multi-agent / RAG stack (Dify + vector DB)</td>
+              <td class="py-2 pr-4"><strong>8–16 GB</strong></td>
+              <td class="py-2 pr-4">8 GB special, or step up a tier</td>
+              <td class="py-2 pr-4">$119.99/yr+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Prices checked December 14, 2026 against RackNerd's specials lineup as listed since December 2–3 (2 GB $35.99/yr, 4 GB $59.99/yr, 8 GB $119.99/yr, renewing at the same rate — confirm the renewal line on the order page, because the December specials page does not repeat the old lifetime promise in the same words). The rest of this guide explains why those tiers are what they are, and where the documented numbers disagree with each other.</p>
+
+      <figure class="my-8">
+        <svg viewBox="0 0 720 260" role="img" aria-label="RAM tier ladder for AI agent workloads" class="w-full h-auto">
+          <rect x="0" y="0" width="720" height="260" rx="12" fill="#111827"/>
+          <text x="24" y="34" fill="#f9fafb" font-size="16" font-weight="bold">RAM tier ladder — API-driven agents</text>
+          <rect x="24" y="56" width="150" height="34" rx="6" fill="#f97316"/>
+          <text x="36" y="78" fill="#111827" font-size="14" font-weight="bold">2 GB</text>
+          <text x="190" y="78" fill="#d1d5db" font-size="14">Chat / Telegram agent, n8n automations</text>
+          <rect x="24" y="102" width="300" height="34" rx="6" fill="#fb923c"/>
+          <text x="36" y="124" fill="#111827" font-size="14" font-weight="bold">4 GB</text>
+          <text x="340" y="124" fill="#d1d5db" font-size="14">Coding agent + builds and tests</text>
+          <rect x="24" y="148" width="540" height="34" rx="6" fill="#fdba74"/>
+          <text x="36" y="170" fill="#111827" font-size="14" font-weight="bold">8 GB</text>
+          <text x="580" y="170" fill="#d1d5db" font-size="14">+ browser</text>
+          <rect x="24" y="194" width="660" height="34" rx="6" fill="#ffedd5"/>
+          <text x="36" y="216" fill="#111827" font-size="14" font-weight="bold">8–16 GB</text>
+          <text x="180" y="216" fill="#374151" font-size="14">Multi-agent / RAG stack with vector database</text>
+        </svg>
+        <figcaption class="text-sm text-gray-500 mt-2">Each tier is driven by what runs beside the agent loop, not by the model — the model lives at the API provider.</figcaption>
+      </figure>
+
+      <h2 id="official-docs" class="text-2xl font-bold text-white mt-8 mb-4">What the Official Docs Actually Say</h2>
+      <p>I checked the documented figures before writing this, and they cluster tighter than the marketing suggests. Roundups citing the official project docs put Hermes Agent at 1 GB minimum with 2–4 GB recommended, and Dify at 2 cores / 4 GiB minimum — Dify is a multi-container stack, so its floor is really a stack floor, not an agent floor. Claude Code's documented minimum is 4 GB+ RAM, which matches what I see in practice once a build and a test suite run next to it. Contabo's own agent-sizing guide is more generous: 2 vCPU / 4 GB for an API-driven single agent, and 4 vCPU / 16 GB as a production baseline for browser automation. I read that 16 GB as a vendor's comfortable baseline for concurrent browsers, not a minimum for one — and I label it that way below, because presenting an estimate as a vendor spec is how sizing guides go wrong.</p>
+      <p>Where no figure is published, I say "our estimate" rather than inventing a spec. n8n-style automation agents are the clearest case: the workflow engine itself is light, and the memory goes to whatever your nodes load — a spreadsheet node or an image step can spike well past the idle footprint.</p>
+
+      <h2 id="why-minimums-lie" class="text-2xl font-bold text-white mt-8 mb-4">Why Minimums Lie: OS, Docker, and the Browser</h2>
+      <p>A documented 1 GB minimum means the process starts on 1 GB. It does not mean Debian, Docker, your reverse proxy, and the agent all fit comfortably while the agent is working. In my experience the base system plus Docker daemon and a couple of containers quietly claim 400–700 MB before your agent does anything, which is why the 2 GB tier exists even for "light" bots. Swap is a safety net for spikes, not a plan: an agent swapping during a tool call gets slow in ways that look like model latency, and you will debug the wrong layer.</p>
+      <p>The single biggest jump is headless Chromium. One browser instance with a few tabs open routinely holds 1–2 GB, and page-heavy sites push it higher. That is the whole difference between the 4 GB and 8 GB tiers: not the agent, the browser next to it. Idle versus working-peak memory is the other trap — agents idle small and peak during builds, file processing, or browser work, so size for the peak you will actually hit weekly, not the average.</p>
+
+      <h2 id="tier-1" class="text-2xl font-bold text-white mt-8 mb-4">Tier 1 — Chat and Automation Agents (2 GB)</h2>
+      <p>If your agent answers messages, calls APIs, runs scheduled automations, or orchestrates n8n workflows, 2 GB with 2 vCPU is the honest tier. It fits the documented recommended range for Hermes-style agents, leaves room for Docker and a small database, and costs almost nothing: the <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 2 GB special at $35.99 a year</a> (affiliate link) is about $3 a month. Step up to 4 GB when you add a second agent, a local vector store, or workflow nodes that process files — not before.</p>
+      <p>Can you squeeze onto 1 GB for $21.99 a year? For a single API-driven bot with swap, yes, and I would still not recommend it: one dependency update or one fat webhook payload and you are debugging OOM kills at 3 a.m. The $14 a year you save buys a lot of headroom.</p>
+
+      <h2 id="tier-2" class="text-2xl font-bold text-white mt-8 mb-4">Tier 2 — Coding Agents (4 GB)</h2>
+      <p>Coding agents are a different animal. The agent loop is still light; the build is not. A TypeScript compile, a test suite with workers, or a Docker build next to Claude Code or a Codex-style agent will eat whatever you give it, and the documented 4 GB+ minimum for Claude Code reflects exactly that. I treat 4 GB and at least 2 vCPU as the floor, and the <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 4 GB special ($59.99/yr, 3 vCPU, 60 GB SSD, 7 TB transfer)</a> (affiliate link) clears both bars. If your repos are large or your test suites run parallel workers, the 6 GB special at $89.99/yr is the quiet upgrade nobody regrets.</p>
+
+      <h2 id="worked-example" class="text-2xl font-bold text-white mt-8 mb-4">The Worked Example: One 4 GB Agent, Priced Three Ways</h2>
+      <p>Same workload — one coding agent, 4 GB tier, running all year — priced three ways over twelve months. Prices checked December 14, 2026; hourly-cloud figures are the regular list prices verified across December checks (Vultr Cloud Compute 2 vCPU / 4 GB at $20/mo, DigitalOcean Basic 4 GiB at $24/mo), and Contabo's entry plan is actually an 8 GB plan, because Contabo sells no 4 GB Cloud VPS — its smallest is Cloud VPS 4 with 4 vCPU / 8 GB at $7.70/mo monthly or $6.93/mo on a 24-month term after the December 8 price rise.</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-left">
+              <th class="py-2 pr-4 text-gray-400">Option</th>
+              <th class="py-2 pr-4 text-gray-400">Specs</th>
+              <th class="py-2 pr-4 text-gray-400">12-month cost</th>
+              <th class="py-2 pr-4 text-gray-400">Renewal behaviour</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4"><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 4 GB special — check price</a> (affiliate link)</td>
+              <td class="py-2 pr-4">3 vCPU / 4 GB / 60 GB / 7 TB</td>
+              <td class="py-2 pr-4"><strong>$59.99</strong></td>
+              <td class="py-2 pr-4">Yearly; same-rate renewal — confirm on order page</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Contabo Cloud VPS 4</td>
+              <td class="py-2 pr-4">4 vCPU / 8 GB / 100 GB</td>
+              <td class="py-2 pr-4">$92.40 monthly-billed ($83.16/yr effective on 24-mo term)</td>
+              <td class="py-2 pr-4">Term discount; prices rose Dec 8, 2026</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">Vultr Cloud Compute 4 GB</td>
+              <td class="py-2 pr-4">2 vCPU / 4 GB / 80 GB / 3 TB</td>
+              <td class="py-2 pr-4">$240.00</td>
+              <td class="py-2 pr-4">Hourly/monthly, no contract</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-2 pr-4">DigitalOcean Basic 4 GiB</td>
+              <td class="py-2 pr-4">2 vCPU / 4 GiB / 80 GiB / 4 TB</td>
+              <td class="py-2 pr-4">$288.00</td>
+              <td class="py-2 pr-4">Hourly with monthly cap, no contract</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The arithmetic is blunt: the yearly special costs about a quarter of the hourly cloud for the same RAM tier, and Contabo's 8 GB entry plan undercuts both clouds' 4 GB plans — you just commit to a term and a slower 200 Mbit/s port. What the clouds sell is flexibility: spin up for a weekend experiment, delete it, pay for hours. My rule is to trial on hourly, then lock the year once the agent has survived a month of real work. Direct and affiliate prices are the same on the RackNerd special; the affiliate link does not change what you pay.</p>
+
+      <figure class="my-8">
+        <svg viewBox="0 0 720 280" role="img" aria-label="Twelve month cost of a 4 GB agent priced four ways" class="w-full h-auto">
+          <rect x="0" y="0" width="720" height="280" rx="12" fill="#111827"/>
+          <text x="24" y="34" fill="#f9fafb" font-size="16" font-weight="bold">12-month cost — one 4 GB coding agent</text>
+          <text x="24" y="76" fill="#d1d5db" font-size="13">RackNerd 4 GB special</text>
+          <rect x="230" y="62" width="92" height="20" rx="4" fill="#f97316"/>
+          <text x="332" y="77" fill="#f9fafb" font-size="13">$59.99</text>
+          <text x="24" y="116" fill="#d1d5db" font-size="13">Contabo Cloud VPS 4 (8 GB)</text>
+          <rect x="230" y="102" width="142" height="20" rx="4" fill="#fb923c"/>
+          <text x="382" y="117" fill="#f9fafb" font-size="13">$92.40</text>
+          <text x="24" y="156" fill="#d1d5db" font-size="13">Vultr Cloud Compute 4 GB</text>
+          <rect x="230" y="142" width="368" height="20" rx="4" fill="#9ca3af"/>
+          <text x="608" y="157" fill="#f9fafb" font-size="13">$240</text>
+          <text x="24" y="196" fill="#d1d5db" font-size="13">DigitalOcean Basic 4 GiB</text>
+          <rect x="230" y="182" width="442" height="20" rx="4" fill="#6b7280"/>
+          <text x="682" y="197" fill="#f9fafb" font-size="13">$288</text>
+          <text x="24" y="240" fill="#9ca3af" font-size="12">Contabo monthly-billed; 24-month term is $6.93/mo. Prices checked Dec 14, 2026.</text>
+        </svg>
+        <figcaption class="text-sm text-gray-500 mt-2">Yearly specials and term plans undercut hourly cloud by 2.5–4.8x for an always-on agent. Hourly wins only for short experiments.</figcaption>
+      </figure>
+
+      <h2 id="tier-3" class="text-2xl font-bold text-white mt-8 mb-4">Tier 3 — Browser and Multi-Agent Stacks (8 GB+)</h2>
+      <p>Add Playwright or Browser Use and the floor moves to 8 GB: agent plus Chromium plus the OS leaves no honest room below that. The <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd 8 GB special at $119.99/yr</a> (affiliate link) covers one browser comfortably; Contabo's Cloud VPS 4 gives you the same 8 GB for less per month if you accept the term and the port speed. When is 16 GB honest rather than upsell? Concurrent browsers, a Dify-style multi-container stack (its documented floor is already 4 GiB for the stack alone), or a vector database holding a real corpus next to the agent. Sources disagree here — 8 GB floors versus 16 GB vendor baselines — and the gap is concurrency: one browser is an 8 GB problem, four browsers are a 16 GB problem. I would rather you hear that from me than discover it in an OOM log.</p>
+
+      <h2 id="mistakes" class="text-2xl font-bold text-white mt-8 mb-4">Sizing Mistakes That Cost Money</h2>
+      <p>I see four repeatedly. First, buying for local inference you will never run — if the model is an API call, GPU and 32 GB plans are decoration. Second, 1 GB plans with no swap, where the first spike kills the agent. Third, yearly billing before a one-month trial: the special is cheap because you commit, so prove the workload first. Fourth, ignoring bandwidth on chatty agents — a browser agent scraping all day can chew through a 3 TB allowance that looked generous on the pricing page. The broader version of these traps is in our <a href="/blog/vps-pricing-trap-guide-2026/" class="text-orange-500 hover:text-orange-400">VPS pricing trap guide</a>.</p>
+
+      <h2 id="verdict" class="text-2xl font-bold text-white mt-8 mb-4">Verdict: Buy the Tier, Not the Brand</h2>
+      <p>Chat and automation agents: 2 GB. Coding agents: 4 GB. Browser agents: 8 GB, and 16 GB only with concurrency or a full RAG stack. For host-plus-API combinations see our <a href="/blog/ai-agent-vps-api-guide/" class="text-orange-500 hover:text-orange-400">AI agent VPS + API guide</a>, for the general field see <a href="/blog/best-vps-hosting-2026/" class="text-orange-500 hover:text-orange-400">best VPS hosting 2026</a>, and for the budget pick's fine print see the <a href="/blog/racknerd-deep-review-2025/" class="text-orange-500 hover:text-orange-400">RackNerd deep review</a>. Then buy the tier your workload actually is:</p>
+      <div class="mt-8 p-6 bg-white/5 border border-white/10 rounded-lg">
+        <p class="text-sm text-gray-400"><a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400 font-semibold">Check RackNerd VPS specials →</a> (affiliate link) — 2 GB $35.99/yr, 4 GB $59.99/yr, 8 GB $119.99/yr, checked December 14, 2026.</p>
+      </div>
+
+      <h2 id="faq" class="text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+      <div class="space-y-6">
+        <div>
+          <p class="font-semibold text-white">Q1: Can I run an AI agent on a 1 GB VPS?</p>
+          <p>A: Only a light API-driven bot with swap enabled. Documented minimums start at 1 GB but recommended figures start at 2 GB, and Debian plus Docker claim a large share of 1 GB before your agent works. The 2 GB tier costs $14 a year more and removes a whole class of 3 a.m. failures.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q2: Do I need a GPU VPS for an AI agent?</p>
+          <p>A: No, if the model is called through an API — the VPS runs the agent loop and tools, not the weights. A GPU only matters for local inference, covered in our <a href="/blog/cheap-vps-local-llm-inference-2026/" class="text-orange-500 hover:text-orange-400">local LLM inference guide</a>.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q3: How much RAM does a browser agent need?</p>
+          <p>A: Treat 8 GB as the floor for one headless Chromium next to the agent. Vendor baselines go to 16 GB for concurrent browsers in production; the gap between the two numbers is concurrency, not disagreement about Chromium's appetite.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q4: Is yearly billing worth it for an agent VPS?</p>
+          <p>A: Once the workload is proven, yes — the worked example above puts a 4 GB yearly special at $59.99 against $240 a year on hourly cloud. Trial monthly first, then lock the year through the <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd specials page</a> (affiliate link).</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Q5: What if my agent outgrows the plan?</p>
+          <p>A: Snapshot first, then resize or migrate to the next tier and update DNS if the IP changes. Past 8 GB, I usually split instead: a second small VPS for the browser or vector database beats one large plan on both price and blast radius.</p>
+        </div>
+      </div>
+
+      <h2 id="last-verified" class="text-2xl font-bold text-white mt-8 mb-4">Last verified: 2026-12-14</h2>
+      <p class="text-sm text-gray-500 mt-6">Prices checked December 14, 2026: RackNerd yearly specials as listed since December 2–3, 2026 (2 GB $35.99/yr, 4 GB $59.99/yr, 8 GB $119.99/yr); Vultr Cloud Compute 2 vCPU / 4 GB $20/mo and DigitalOcean Basic 4 GiB $24/mo from December list-price checks; Contabo Cloud VPS 4 (4 vCPU / 8 GB) $7.70/mo monthly and $6.93/mo on a 24-month term after the December 8, 2026 price rise. Documented RAM figures: Hermes Agent 1 GB minimum / 2–4 GB recommended and Dify 2 cores / 4 GiB minimum via roundups citing official docs; Claude Code 4 GB+ documented minimum; Contabo's agent-sizing tiers (2 vCPU / 4 GB single agent, 4 vCPU / 16 GB browser baseline) from Contabo's own guide. Where I give a figure no vendor publishes, the text labels it an estimate. Confirm final prices, renewal terms, and VAT treatment in the checkout configurator before ordering. Affiliate disclosure: RackNerd links on this page are affiliate links; they do not change the price you pay.</p>
+
+    </article>
+  </section>
+</BaseLayout>
