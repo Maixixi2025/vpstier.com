@@ -33,3 +33,6 @@ Last updated: 2026-06-05
 
 ## Latest Article
 - How Much RAM Does an AI Agent VPS Need in 2026? https://vpstier.com/blog/ai-agent-vps-ram-sizing-2026/ (2026-12-14)
+
+## VPN
+- [NordVPN vs Surfshark](https://vpstier.com/vpn/): December 2026 pricing compared — intro rates, upfront totals, renewals and 3-year cost.
