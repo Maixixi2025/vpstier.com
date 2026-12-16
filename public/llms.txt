@@ -36,3 +36,6 @@ Last updated: 2026-06-05
 
 ## VPN
 - [NordVPN vs Surfshark](https://vpstier.com/vpn/): December 2026 pricing compared — intro rates, upfront totals, renewals and 3-year cost.
+
+## Full Index
+- [Full page index for AI systems](https://vpstier.com/llms-full.txt): every published page with title, URL and summary, regenerated on each build.
