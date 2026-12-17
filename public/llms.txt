@@ -13,7 +13,7 @@ vpstier.com 是一个专注于 AI Agent 和开发者场景的 VPS 主机联盟�
 - 价格追踪与优惠码
 
 ## Providers Covered
-RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, ScalaHosting, Bluehost, ChemiCloud, DreamHost, GreenGeeks, SiteGround, HostPapa, OuiHeberg
+RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, ScalaHosting, Bluehost, ChemiCloud, DreamHost, GreenGeeks, SiteGround, HostPapa, OuiHeberg, Leaseweb
 
 ## Use Cases
 - Self-hosted LLM (Llama, Mistral, Qwen) deployment
@@ -29,9 +29,10 @@ RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, Scala
 https://vpstier.com/about
 
 ---
-Last updated: 2026-06-05
+Last updated: 2026-12-17
 
 ## Latest Article
+- Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier https://vpstier.com/blog/leaseweb-vps-review-2026/ (2026-12-17)
 - How Much RAM Does an AI Agent VPS Need in 2026? https://vpstier.com/blog/ai-agent-vps-ram-sizing-2026/ (2026-12-14)
 
 ## VPN

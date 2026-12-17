@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier" description="I priced all six Leaseweb VPS packs after the December 1, 2026 list change. VPS 2 in Amsterdam or Frankfurt is the anomaly: 16 GB of RAM at €0.56 per GB.">
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier",
+      "description": "I priced all six Leaseweb VPS packs after the December 1, 2026 list change. VPS 2 in Amsterdam or Frankfurt is the anomaly: 16 GB of RAM at €0.56 per GB.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "VPSTier"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "VPSTier"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vpstier.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://vpstier.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier",
+          "item": "https://vpstier.com/blog/leaseweb-vps-review-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Leaseweb VPS 2 really unchanged after December 1, 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Amsterdam and Frankfurt, yes: Leaseweb's own table lists VPS 2 at €8.99 before and \"No change\" after. Other regions did move — London's VPS 2 rose from £7.99 to £8.90, and the US list from $10.99 to $11.95."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is VPS 2 cheaper per GB than the bigger packs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the published list it simply is: €0.56 per GB of RAM against €0.62–€0.71 for VPS 3 through VPS 6. I cannot see Leaseweb's internal cost model; what I can do is the division, and the division favours VPS 2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the €8.99 include VAT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Leaseweb lists VPS prices excluding VAT, and the storefront figure read this week (€8.54) was also excluding VAT and appears to reflect a contract-term discount. Confirm the total in the cart for your country and term before paying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my existing Leaseweb VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you change nothing, nothing: it keeps its current price. New orders, upgrades, resizes and add-ons use the December 1 list."
+          }
+        }
+      ]
+    }
+  ]
+})} />
+
+  <section class="hero-gradient border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-16">
+      <a href="/blog" class="text-orange-500 hover:text-orange-400 text-sm mb-6 block">← Back to Blog</a>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="badge badge-orange">Review</span>
+        <span class="badge badge-blue">Leaseweb</span>
+        <span class="text-gray-500 text-sm">December 17, 2026</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier</h1>
+      <p class="text-gray-400 text-lg mb-6">I priced all six Leaseweb VPS packs after the December 1, 2026 list change. VPS 2 in Amsterdam or Frankfurt is the anomaly: 16 GB of RAM at €0.56 per GB.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Leaseweb VPS</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">VPS 2</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">Amsterdam VPS</span>
+        <span class="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">December 2026 prices</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-12 text-gray-300 leading-relaxed">
+    <article class="prose prose-invert max-w-none">
+
+<p>Last verified: 2026-12-17. On that date I re-read Leaseweb's own December 1 price announcement in full, probed its announcement and product pages with curl, and recomputed the per-GB cost of every pack from the published list prices. I did not buy a server for this review, and I will say plainly below which claims I therefore could not test.</p>
+
+<h2 id="the-anomaly-i-kept-coming-back-to" class="text-2xl font-bold text-white mt-8 mb-4">The anomaly I kept coming back to</h2>
+
+<p>I came to Leaseweb sideways. Earlier this month I wrote up <a href="/blog/december-2026-vps-price-wave-renewal-dates/" class="text-orange-500 hover:text-orange-400">the December 2026 VPS price wave</a>, and Leaseweb was the sixth host in it — the one whose existing customers keep their old price as long as they change nothing. When I sat down this week to add Leaseweb to our provider coverage properly, I expected a routine pass over six packs. Instead I found a pricing table with a hole in it.</p>
+
+<p>On December 1, 2026, Leaseweb raised its VPS list prices for new orders in most regions — its second increase of the year, after August. In Amsterdam and Frankfurt, VPS 1 went from €4.99 to €6.60 a month, VPS 3 from €13.99 to €16.60, VPS 5 from €33.99 to €44.00. And VPS 2 did not move at all: €8.99 before, €8.99 after. That single unchanged line is the most interesting number on the page, because of what VPS 2 contains: 6 vCPU, 16 GB of RAM, 200 GB of NVMe storage and, per Leaseweb's listings, 30 TB of monthly traffic.</p>
+
+<p>Most entry-level VPS plans I review sell you 1 or 2 GB of RAM and make you climb a ladder. Leaseweb's ladder starts at 6 GB and jumps straight to 16 GB for €2.39 more a month. I do not think that is an accident of generosity; I think it is what a datacenter operator's cost structure looks like when it prices from its own hardware rather than from a marketing grid. Either way, it changes who this provider is for.</p>
+
+<h2 id="the-arithmetic-pack-by-pack" class="text-2xl font-bold text-white mt-8 mb-4">The arithmetic, pack by pack</h2>
+
+<p>Here is the full Amsterdam/Frankfurt list after December 1, with two columns I computed myself from Leaseweb's published figures. Prices are monthly list prices for new orders, excluding VAT.</p>
+
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr class="border-b border-white/10 text-left"><th class="py-2 pr-4 text-gray-400">Pack</th><th class="py-2 pr-4 text-gray-400">vCPU / RAM / NVMe</th><th class="py-2 pr-4 text-gray-400">List price</th><th class="py-2 pr-4 text-gray-400">€ per GB of RAM</th><th class="py-2 pr-4 text-gray-400">€ per vCPU</th></tr></thead><tbody class="text-gray-300"><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 1</td><td class="py-2 pr-4">4 / 6 GB / 100 GB</td><td class="py-2 pr-4">€6.60</td><td class="py-2 pr-4">€1.10</td><td class="py-2 pr-4">€1.65</td></tr><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 2</td><td class="py-2 pr-4">6 / 16 GB / 200 GB</td><td class="py-2 pr-4">€8.99</td><td class="py-2 pr-4">€0.56</td><td class="py-2 pr-4">€1.50</td></tr><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 3</td><td class="py-2 pr-4">8 / 24 GB / 300 GB</td><td class="py-2 pr-4">€16.60</td><td class="py-2 pr-4">€0.69</td><td class="py-2 pr-4">€2.08</td></tr><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 4</td><td class="py-2 pr-4">12 / 48 GB / 400 GB</td><td class="py-2 pr-4">€29.70</td><td class="py-2 pr-4">€0.62</td><td class="py-2 pr-4">€2.48</td></tr><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 5</td><td class="py-2 pr-4">16 / 64 GB / 500 GB</td><td class="py-2 pr-4">€44.00</td><td class="py-2 pr-4">€0.69</td><td class="py-2 pr-4">€2.75</td></tr><tr class="border-b border-white/5"><td class="py-2 pr-4">VPS 6</td><td class="py-2 pr-4">24 / 120 GB / 600 GB</td><td class="py-2 pr-4">€84.99</td><td class="py-2 pr-4">€0.71</td><td class="py-2 pr-4">€3.54</td></tr></tbody></table></div>
+
+<p>Read the fourth column slowly, because it is the whole review. VPS 2 is the cheapest RAM Leaseweb sells — €0.56 per GB, roughly half the per-GB cost of the entry pack and cheaper than every larger pack. Normally the per-GB price falls as you buy more; here it bottoms out at the second rung and then rises. I checked the multiplication three ways because I assumed I had misread a spec: 16 GB at €8.99 is €107.88 a year at list price, and the next step up, VPS 3, nearly doubles your bill for 50% more RAM.</p>
+
+<figure class="my-6 overflow-x-auto"><svg viewBox="0 0 640 240" role="img" aria-label="Bar chart: euros per GB of RAM by Leaseweb pack" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="240" fill="#0f172a"/>
+  <text x="20" y="30" fill="#e2e8f0" font-family="sans-serif" font-size="16">€ per GB of RAM — Amsterdam / Frankfurt list, Dec 1, 2026</text>
+  <g font-family="sans-serif" font-size="13" fill="#cbd5e1">
+    <text x="20" y="62">VPS 1</text><rect x="90" y="50" width="440" height="16" fill="#64748b"/><text x="540" y="62">€1.10</text>
+    <text x="20" y="92">VPS 2</text><rect x="90" y="80" width="224" height="16" fill="#22c55e"/><text x="324" y="92">€0.56</text>
+    <text x="20" y="122">VPS 3</text><rect x="90" y="110" width="276" height="16" fill="#64748b"/><text x="376" y="122">€0.69</text>
+    <text x="20" y="152">VPS 4</text><rect x="90" y="140" width="248" height="16" fill="#64748b"/><text x="348" y="152">€0.62</text>
+    <text x="20" y="182">VPS 5</text><rect x="90" y="170" width="276" height="16" fill="#64748b"/><text x="376" y="182">€0.69</text>
+    <text x="20" y="212">VPS 6</text><rect x="90" y="200" width="284" height="16" fill="#64748b"/><text x="384" y="212">€0.71</text>
+  </g>
+</svg><figcaption class="text-sm text-gray-500 mt-2">Euros per GB of RAM by pack (Amsterdam/Frankfurt list, Dec 1, 2026). VPS 2 is the cheapest RAM Leaseweb sells.</figcaption></figure>
+
+<p>Why does this matter in December 2026 specifically? Because RAM is the input that has been repricing all year. Leaseweb's own announcement blames memory and storage costs that "continued to climb through the second half of the year," and every other host in the December wave said some version of the same sentence. If you run anything memory-hungry — a database that wants its working set in cache, a couple of containers plus a build agent, an AI-agent workload holding context — the scarce resource is gigabytes, not cores. A pack that sells those gigabytes at half the entry rate, in a month when everyone else raised prices, is worth a hard look.</p>
+
+<h2 id="the-region-lottery" class="text-2xl font-bold text-white mt-8 mb-4">The region lottery</h2>
+
+<p>The second thing I verified is that "the Leaseweb price" does not exist. There are eight regional price lists, and December 1 moved them in different directions. I recomputed the extremes from Leaseweb's tables:</p>
+
+<ul class="list-disc pl-6 space-y-2 my-4"><li>Canada (Montreal) took the hardest hit: VPS 1 rose from C$7.99 to C$12.99, up 62.6%, and VPS 4 from C$41.99 to C$64.99, up 54.8%.</li><li>Australia went the other way: every Sydney pack got cheaper, VPS 3 falling from AUD 87.99 to AUD 65.99 (−25.0%) and VPS 6 from AUD 249.99 to AUD 187.99 (−24.8%).</li><li>The US sits in between, with one sting at the top: VPS 6 jumped from $72.99 to $97.95 (+34.2%), while VPS 1 rose a milder $6.99 to $8.45.</li><li>Singapore and Tokyo barely moved; Singapore's VPS 6 actually fell from SGD 155.54 to SGD 135.99 (−12.6%), and Tokyo's VPS 5 eased from ¥10,145 to ¥10,100.</li></ul>
+
+<p>Leaseweb also admitted, in the same post, that demand had outgrown its platform in Canada, the US and Germany, leaving some packs unavailable there while new capacity is added. I read that sentence twice. A provider that is sold out in three regions and raising prices in most of them is not struggling to fill racks; it is rationing. For a buyer, the practical consequence is simple: your region choice is now a pricing decision, not just a latency decision. If your users are in Europe, Amsterdam or Frankfurt at the unchanged VPS 2 price is the obvious seat. If you need Montreal, you are paying the December premium in full.</p>
+
+<h2 id="what-i-probed-and-what-i-could-not-verify" class="text-2xl font-bold text-white mt-8 mb-4">What I probed, and what I could not verify</h2>
+
+<p>I want to be exact about the evidence under this review, because a price table is not a benchmark. On the morning of December 17 I probed the two Leaseweb pages this article rests on:</p>
+
+<pre class="bg-white/5 border border-white/10 rounded-lg p-4 overflow-x-auto text-sm my-6"><code>$ curl -s -o /dev/null -w &quot;%&#123;http_code&#125; %&#123;time_total&#125;s %&#123;size_download&#125;B %&#123;url_effective&#125;\n&quot; -A &quot;Mozilla/5.0&quot; &lt;url&gt;
+200 1.72s 101338B https://blog.leaseweb.com/2026/11/27/new-vps-prices-from-december-2026/
+429 1.58s    117B https://www.leaseweb.com/en/products-services/cloud/virtual-private-server</code></pre>
+
+<p>The announcement page loaded fine; the product configurator answered my scripted request with HTTP 429 — bot protection doing its job. That is a small thing, but it is a real one: Leaseweb's storefront is built for humans in browsers, not for price-scraping scripts, which is partly why third-party trackers and Leaseweb's own list disagree. The storefront listing for VPS 2 in Amsterdam was read at €8.54 a month excluding VAT on December 16, about 5% under the €8.99 list price — consistent with a longer contract term discounting the list, though the term attached to that figure was not stated where I could see it. My advice is boring and firm: treat €8.99 as the number, and let any term discount in the cart be a pleasant surprise rather than the basis of your budget.</p>
+
+<p>What I did not do: I did not purchase a pack, so I have no Geekbench run, no fio numbers and no support-ticket anecdote to offer you, and I will not invent them. The 30 TB traffic figure and the pack specifications come from Leaseweb's own listings as read this week; the "up to 25K IOPS" local-NVMe claim on its platform description is a ceiling, not a promise about your workload. If raw single-core performance is your deciding factor, this review cannot settle it — a one-month VPS 2 order and your own benchmark can, for less than the cost of the lunch you would eat while it runs.</p>
+
+<h2 id="who-should-buy-this-and-who-should-walk-past" class="text-2xl font-bold text-white mt-8 mb-4">Who should buy this, and who should walk past</h2>
+
+<p>I would buy VPS 2 in Amsterdam or Frankfurt if I needed real memory on a small budget: a self-hosted stack with a database, a staging environment that mirrors production instead of approximating it, a game server with mods, or an agent host that keeps several tool processes resident. Sixteen gigabytes at €8.99, with 200 GB of NVMe and a 30 TB traffic allowance, is a specification I more often see at two or three times the price from cloud-branded providers.</p>
+
+<p>I would walk past Leaseweb if I needed a tiny, cheap, disposable box. There is no 512 MB or 1 GB rung here; the floor is 6 GB at €6.60, and if all you run is a static site and a cron job, you are paying for memory you will never touch. For that job I still point readers at a small annual KVM deal — <a href="https://my.racknerd.com/aff.php?aff=16299" target="_blank" rel="sponsored noopener" class="text-orange-500 hover:text-orange-400">RackNerd's entry plans</a> remain the baseline I compare small-box pricing against. I would also hesitate if my users were in Canada and latency ruled out Europe: Montreal's new list is the December wave at its steepest.</p>
+
+<p>One more consideration, and it cuts in Leaseweb's favour. The December change applies to new orders, upgrades, resizes and add-ons; an untouched server keeps its current price. In a year when several hosts recalculated existing customers' bills automatically, that grandfathering is a policy worth rewarding — and worth remembering before you resize a legacy pack and accidentally reprice it.</p>
+
+<h2 id="faq" class="text-2xl font-bold text-white mt-8 mb-4">FAQ</h2>
+
+<div class="my-4"><p class="font-semibold text-white">Is Leaseweb VPS 2 really unchanged after December 1, 2026?</p><p>In Amsterdam and Frankfurt, yes: Leaseweb's own table lists VPS 2 at €8.99 before and "No change" after. Other regions did move — London's VPS 2 rose from £7.99 to £8.90, and the US list from $10.99 to $11.95.</p></div>
+
+<div class="my-4"><p class="font-semibold text-white">Why is VPS 2 cheaper per GB than the bigger packs?</p><p>On the published list it simply is: €0.56 per GB of RAM against €0.62–€0.71 for VPS 3 through VPS 6. I cannot see Leaseweb's internal cost model; what I can do is the division, and the division favours VPS 2.</p></div>
+
+<div class="my-4"><p class="font-semibold text-white">Does the €8.99 include VAT?</p><p>No. Leaseweb lists VPS prices excluding VAT, and the storefront figure read this week (€8.54) was also excluding VAT and appears to reflect a contract-term discount. Confirm the total in the cart for your country and term before paying.</p></div>
+
+<div class="my-4"><p class="font-semibold text-white">What happens to my existing Leaseweb VPS?</p><p>If you change nothing, nothing: it keeps its current price. New orders, upgrades, resizes and add-ons use the December 1 list.</p></div>
+
+<h2 id="bottom-line" class="text-2xl font-bold text-white mt-8 mb-4">Bottom line</h2>
+
+<p>I set out to add a provider and ended up writing about one line in a price table. That is fine — in December 2026, with memory costs repricing every host I cover, a 16 GB pack that held its price while everything around it rose is the story. Leaseweb is not the cheapest way to rent a small server, and I have not benchmarked it. But on the arithmetic I could verify today, VPS 2 in Amsterdam or Frankfurt is the best-value memory I have priced this month.</p>
+
+      <p class="text-sm text-gray-500 mt-6">Sources: <a href="https://blog.leaseweb.com/2026/11/27/new-vps-prices-from-december-2026/" target="_blank" rel="noopener" class="text-orange-500 hover:text-orange-400">Leaseweb's December 1, 2026 price announcement</a> and its VPS product listings, read December 16–17, 2026. Prices exclude VAT; confirm the total for your country and contract term in the cart before paying. Affiliate disclosure: the RackNerd link on this page is an affiliate link; it does not change the price you pay.</p>
+
+    </article>
+  </section>
+</BaseLayout>
