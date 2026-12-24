@@ -29,9 +29,10 @@ RackNerd, Vultr, DigitalOcean, Contabo, Interserver, Cloudways, Hostinger, Scala
 https://vpstier.com/about
 
 ---
-Last updated: 2026-12-21
+Last updated: 2026-12-24
 
 ## Latest Article
+- HostUS VPS Review 2026: Cheap RAM Hides at the Third Rung https://vpstier.com/blog/hostus-vps-review-2026/ (2026-12-24)
 - How to Check if a VPS Provider Is Reliable in 2026 https://vpstier.com/blog/reliable-vps-provider-checklist-2026/ (2026-12-21)
 - Leaseweb VPS Review 2026: The One Pack That Didn't Get Pricier https://vpstier.com/blog/leaseweb-vps-review-2026/ (2026-12-17)
 - How Much RAM Does an AI Agent VPS Need in 2026? https://vpstier.com/blog/ai-agent-vps-ram-sizing-2026/ (2026-12-14)
